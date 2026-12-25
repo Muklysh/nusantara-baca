@@ -1,0 +1,2567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NusantaraBaca — Perpustakaan Online 3D Anak &amp; Dewasa</title>
+    <style>
+        /* =========================================
+           1. VARIABEL TEMA & RESET DASAR
+           ========================================= */
+        :root {
+            --ui-bg: #f1f5f9;
+            --ui-surface: #ffffff;
+            --ui-text: #0f172a;
+            --ui-muted: #64748b;
+            --ui-border: #e2e8f0;
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-soft: #eef2ff;
+            --kid-accent: #f59e0b;
+            --kid-soft: #fef3c7;
+            --adult-accent: #0f766e;
+            --radius: 14px;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+            --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+        }
+
+        /* Mode Anak: Nuansa lebih ceria & ramah */
+        body.mode-anak {
+            --ui-bg: #fffbeb;
+            --accent: #ea580c;
+            --accent-hover: #c2410c;
+            --accent-soft: #ffedd5;
+        }
+
+        /* Tema Mode Baca (Tanpa Duplikasi) */
+        .theme-light {
+            --reader-backdrop: #e4ded3;
+            --desk-bg: radial-gradient(ellipse at 50% 42%, #efe9de 0%, #dcd4c6 62%, #c9bfae 100%);
+            --reader-paper: #fdfaf2;
+            --reader-paper-edge: #efe8d8;
+            --reader-text: #22262e;
+            --reader-muted: #6f6a5f;
+            --reader-border: #e4dccb;
+            --reader-toolbar: rgba(255, 252, 246, 0.94);
+            --spine-left: linear-gradient(to left,
+                rgba(48, 36, 20, 0.28) 0%,
+                rgba(48, 36, 20, 0.14) 2.5%,
+                rgba(48, 36, 20, 0.05) 7%,
+                rgba(255, 253, 248, 0.34) 20%,
+                rgba(255, 253, 248, 0.06) 36%,
+                rgba(48, 36, 20, 0.02) 78%,
+                rgba(48, 36, 20, 0.09) 100%);
+            --spine-right: linear-gradient(to right,
+                rgba(48, 36, 20, 0.28) 0%,
+                rgba(48, 36, 20, 0.14) 2.5%,
+                rgba(48, 36, 20, 0.05) 7%,
+                rgba(255, 253, 248, 0.34) 20%,
+                rgba(255, 253, 248, 0.06) 36%,
+                rgba(48, 36, 20, 0.02) 78%,
+                rgba(48, 36, 20, 0.09) 100%);
+            --shade-sheen: linear-gradient(90deg,
+                rgba(38, 28, 16, 0.30) 0%,
+                rgba(38, 28, 16, 0.08) 20%,
+                rgba(255, 244, 214, 0.42) 48%,
+                rgba(255, 248, 228, 0.12) 64%,
+                rgba(38, 28, 16, 0.18) 100%);
+            --dropcap-color: #7c2d12;
+            --ornament-color: #b45309;
+        }
+
+        .theme-sepia {
+            --reader-backdrop: #c9b698;
+            --desk-bg: radial-gradient(ellipse at 50% 42%, #d8c7ab 0%, #c1ac8c 62%, #a58f6e 100%);
+            --reader-paper: #f5ebd4;
+            --reader-paper-edge: #e4d5b7;
+            --reader-text: #3a2a1c;
+            --reader-muted: #765e43;
+            --reader-border: #d8c7a6;
+            --reader-toolbar: rgba(238, 226, 201, 0.95);
+            --spine-left: linear-gradient(to left,
+                rgba(64, 42, 18, 0.34) 0%,
+                rgba(64, 42, 18, 0.16) 2.5%,
+                rgba(64, 42, 18, 0.06) 7%,
+                rgba(255, 247, 226, 0.30) 20%,
+                rgba(255, 247, 226, 0.05) 36%,
+                rgba(64, 42, 18, 0.03) 78%,
+                rgba(64, 42, 18, 0.11) 100%);
+            --spine-right: linear-gradient(to right,
+                rgba(64, 42, 18, 0.34) 0%,
+                rgba(64, 42, 18, 0.16) 2.5%,
+                rgba(64, 42, 18, 0.06) 7%,
+                rgba(255, 247, 226, 0.30) 20%,
+                rgba(255, 247, 226, 0.05) 36%,
+                rgba(64, 42, 18, 0.03) 78%,
+                rgba(64, 42, 18, 0.11) 100%);
+            --shade-sheen: linear-gradient(90deg,
+                rgba(64, 42, 18, 0.34) 0%,
+                rgba(64, 42, 18, 0.10) 22%,
+                rgba(255, 240, 205, 0.36) 48%,
+                rgba(64, 42, 18, 0.20) 100%);
+            --dropcap-color: #6b2121;
+            --ornament-color: #92400e;
+        }
+
+        .theme-dark {
+            --reader-backdrop: #0b0e14;
+            --desk-bg: radial-gradient(ellipse at 50% 42%, #1a1f2e 0%, #10141f 62%, #07090e 100%);
+            --reader-paper: #171e2d;
+            --reader-paper-edge: #101622;
+            --reader-text: #e2e8f0;
+            --reader-muted: #94a3b8;
+            --reader-border: #28334a;
+            --reader-toolbar: rgba(17, 23, 36, 0.95);
+            --spine-left: linear-gradient(to left,
+                rgba(0, 0, 0, 0.72) 0%,
+                rgba(0, 0, 0, 0.34) 3%,
+                rgba(0, 0, 0, 0.12) 8%,
+                rgba(255, 245, 225, 0.06) 22%,
+                rgba(0, 0, 0, 0.02) 72%,
+                rgba(0, 0, 0, 0.26) 100%);
+            --spine-right: linear-gradient(to right,
+                rgba(0, 0, 0, 0.72) 0%,
+                rgba(0, 0, 0, 0.34) 3%,
+                rgba(0, 0, 0, 0.12) 8%,
+                rgba(255, 245, 225, 0.06) 22%,
+                rgba(0, 0, 0, 0.02) 72%,
+                rgba(0, 0, 0, 0.26) 100%);
+            --shade-sheen: linear-gradient(90deg,
+                rgba(0, 0, 0, 0.58) 0%,
+                rgba(0, 0, 0, 0.18) 24%,
+                rgba(255, 235, 195, 0.12) 48%,
+                rgba(0, 0, 0, 0.44) 100%);
+            --dropcap-color: #fbbf24;
+            --ornament-color: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: var(--font-ui);
+            background-color: var(--ui-bg);
+            color: var(--ui-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease;
+        }
+
+        button, input, select, textarea { font-family: inherit; }
+        .hidden { display: none !important; }
+
+        /* =========================================
+           2. BERANDA / KATALOG PERPUSTAKAAN
+           ========================================= */
+        #library-view {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--ui-border);
+        }
+
+        .navbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.24);
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .brand-text h1 span { color: var(--accent); }
+        .brand-text p { font-size: 11px; color: var(--ui-muted); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Saklar Mode Anak / Dewasa */
+        .audience-switch {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 999px;
+            gap: 2px;
+        }
+
+        .audience-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .audience-btn.active {
+            background: #fff;
+            color: var(--ui-text);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.22);
+        }
+        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+        .btn-outline {
+            background: var(--ui-surface);
+            border-color: var(--ui-border);
+            color: var(--ui-text);
+        }
+        .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #cbd5e1; }
+
+        .btn-danger {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+        .btn-danger:hover { background: #fee2e2; }
+
+        .container {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+            flex: 1;
+        }
+
+        .hero-banner {
+            background: linear-gradient(125deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 26px 30px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: var(--shadow-md);
+            transition: background 0.3s ease;
+        }
+
+        body.mode-anak .hero-banner {
+            background: linear-gradient(125deg, #ea580c 0%, #f59e0b 60%, #fbbf24 100%);
+            color: #fff;
+        }
+
+        .hero-banner h2 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+        .hero-banner p { font-size: 14px; opacity: 0.92; max-width: 580px; line-height: 1.55; }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+            max-width: 380px;
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ui-muted);
+            width: 16px;
+            height: 16px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: 10px;
+            border: 1px solid var(--ui-border);
+            background: var(--ui-surface);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        .genre-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .pill {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--ui-border);
+            background: var(--ui-surface);
+            color: var(--ui-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .pill.active {
+            background: var(--ui-text);
+            border-color: var(--ui-text);
+            color: #fff;
+        }
+
+        .novels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+            gap: 22px;
+        }
+
+        .novel-card {
+            background: var(--ui-surface);
+            border: 1px solid var(--ui-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            cursor: pointer;
+        }
+
+        .novel-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .novel-cover {
+            height: 186px;
+            padding: 18px 20px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .novel-cover::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .cover-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .cover-badge {
+            background: rgba(0, 0, 0, 0.28);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .cover-age {
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .cover-age.anak { background: #fef08a; color: #854d0e; }
+        .cover-age.dewasa { background: #e2e8f0; color: #1e293b; }
+
+        .cover-rating {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .cover-title-wrap { position: relative; z-index: 1; }
+        .cover-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.25;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+        .cover-author { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+
+        .novel-body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .novel-synopsis {
+            font-size: 13px;
+            color: var(--ui-muted);
+            line-height: 1.55;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .novel-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--ui-muted);
+            padding-top: 12px;
+            border-top: 1px solid var(--ui-border);
+            margin-top: auto;
+            margin-bottom: 12px;
+        }
+
+        .progress-badge {
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--ui-muted);
+            background: var(--ui-surface);
+            border: 1px dashed var(--ui-border);
+            border-radius: var(--radius);
+        }
+
+        .footer {
+            border-top: 1px solid var(--ui-border);
+            background: var(--ui-surface);
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 12px;
+            color: var(--ui-muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* =========================================
+           3. MODE BACA BUKU FISIK 3D
+           ========================================= */
+        #reader-view {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            background: var(--desk-bg);
+            color: var(--reader-text);
+            transition: background 0.3s ease, color 0.25s ease;
+            overflow: hidden;
+        }
+
+        .reader-header {
+            height: 56px;
+            background: var(--reader-toolbar);
+            border-bottom: 1px solid var(--reader-border);
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .reader-header-left, .reader-header-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .reader-book-info { min-width: 0; margin-left: 4px; }
+        .reader-book-title {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .reader-chapter-name {
+            font-size: 11px;
+            color: var(--reader-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--reader-text);
+            border-radius: 9px;
+            padding: 7px 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .icon-btn:hover { background: rgba(128, 128, 128, 0.14); }
+        .icon-btn.bookmarked { color: #d97706; }
+        .icon-btn.speaking { background: var(--accent); color: #fff; }
+
+        .settings-popover {
+            position: absolute;
+            top: 62px;
+            right: 14px;
+            width: 276px;
+            background: var(--reader-toolbar);
+            border: 1px solid var(--reader-border);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+            z-index: 45;
+            color: var(--reader-text);
+        }
+
+        .settings-group { margin-bottom: 14px; }
+        .settings-group:last-child { margin-bottom: 0; }
+        .settings-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--reader-muted);
+            margin-bottom: 7px;
+        }
+
+        .settings-row { display: grid; gap: 8px; }
+        .settings-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .settings-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .opt-btn {
+            padding: 8px 6px;
+            border-radius: 9px;
+            border: 1px solid var(--reader-border);
+            background: transparent;
+            color: var(--reader-text);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .opt-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+        /* Drawer Daftar Isi & Penanda */
+        .toc-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 35;
+        }
+
+        .toc-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 310px;
+            max-width: 86vw;
+            background: var(--reader-toolbar);
+            border-right: 1px solid var(--reader-border);
+            z-index: 48;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .toc-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--reader-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .toc-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 10px 12px 0;
+        }
+
+        .toc-tab {
+            border: 1px solid var(--reader-border);
+            background: transparent;
+            color: var(--reader-text);
+            padding: 7px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .toc-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .toc-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toc-item {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--reader-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+        }
+        .toc-item:hover { background: rgba(128, 128, 128, 0.12); }
+        .toc-item.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+        .toc-footer {
+            padding: 12px;
+            border-top: 1px solid var(--reader-border);
+        }
+
+        /* =========================================
+           4. PANGGUNG BUKU & SINGLE 3D FLIP SHEET
+           ========================================= */
+        .book-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 26px 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .swipe-hint {
+            font-size: 11px;
+            color: var(--reader-muted);
+            margin-bottom: 8px;
+            opacity: 0.85;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .book-spread {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            height: 100%;
+            max-height: 74vh;
+            display: flex;
+            border-radius: 12px;
+            background: var(--reader-paper);
+            box-shadow:
+                0 30px 64px -16px rgba(15, 10, 5, 0.45),
+                0 4px 0 -1px var(--reader-paper-edge),
+                0 5px 0 -1px rgba(0, 0, 0, 0.16),
+                -5px 3px 0 -1px var(--reader-paper-edge),
+                -6px 3px 0 -1px rgba(0, 0, 0, 0.14),
+                -10px 6px 0 -3px var(--reader-paper),
+                -11px 6px 0 -3px rgba(0, 0, 0, 0.12),
+                5px 3px 0 -1px var(--reader-paper-edge),
+                6px 3px 0 -1px rgba(0, 0, 0, 0.14),
+                10px 6px 0 -3px var(--reader-paper),
+                11px 6px 0 -3px rgba(0, 0, 0, 0.12);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            cursor: grab;
+            perspective: 2000px;
+        }
+
+        .book-spread.dragging { cursor: grabbing; }
+
+        .silk-ribbon {
+            position: absolute;
+            top: -8px;
+            right: 46px;
+            width: 24px;
+            height: 58px;
+            background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 72%, #b91c1c 100%);
+            border-left: 1px solid rgba(251, 191, 36, 0.65);
+            border-right: 1px solid rgba(251, 191, 36, 0.65);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+            z-index: 28;
+            pointer-events: none;
+            transform-origin: top center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .silk-ribbon.hidden {
+            display: block !important;
+            opacity: 0;
+            transform: translateY(-18px) scaleY(0.5);
+        }
+
+        .book-page {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            background-color: var(--reader-paper);
+            background-image:
+                radial-gradient(rgba(120, 100, 70, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(120, 100, 70, 0.025) 1px, transparent 0);
+            background-size: 22px 22px;
+            background-position: 0 0, 11px 11px;
+            color: var(--reader-text);
+            padding: 26px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-page.left-page {
+            border-radius: 12px 0 0 12px;
+            border-right: 1px solid var(--reader-border);
+        }
+
+        .book-page.right-page { border-radius: 0 12px 12px 0; }
+
+        .spine-overlay-left, .spine-overlay-right {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .spine-overlay-left { background: var(--spine-left); }
+        .spine-overlay-right { background: var(--spine-right); }
+
+        .flip-sheet {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 25;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .flip-sheet.dir-next { left: 50%; transform-origin: left center; }
+        .flip-sheet.dir-prev { left: 0; transform-origin: right center; }
+        .flip-sheet.single-mode { left: 0; width: 100%; transform-origin: left center; }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background-color: var(--reader-paper);
+            background-image:
+                radial-gradient(rgba(120, 100, 70, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(120, 100, 70, 0.025) 1px, transparent 0);
+            background-size: 22px 22px;
+            background-position: 0 0, 11px 11px;
+            color: var(--reader-text);
+            padding: 26px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .flip-front { border-radius: 0 10px 10px 0; }
+        .flip-sheet.dir-prev .flip-front { border-radius: 10px 0 0 10px; }
+        .flip-back { transform: rotateY(180deg); border-radius: 10px 0 0 10px; }
+        .flip-sheet.dir-prev .flip-back { border-radius: 0 10px 10px 0; }
+        .flip-sheet.single-mode .flip-front,
+        .flip-sheet.single-mode .flip-back { border-radius: 10px; }
+
+        .flip-sheen {
+            position: absolute;
+            inset: 0;
+            background: var(--shade-sheen);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .under-shadow {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0;
+        }
+        .under-shadow.right { right: 0; background: linear-gradient(to right, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 28%, transparent 72%); }
+        .under-shadow.left { left: 0; background: linear-gradient(to left, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.12) 28%, transparent 72%); }
+
+        .page-running-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--reader-muted);
+            padding-bottom: 9px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--reader-border);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 3;
+        }
+        .page-running-header span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%; }
+
+        .page-body {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            line-height: 1.72;
+            text-align: justify;
+            hyphens: auto;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 3;
+        }
+        .page-body.font-serif { font-family: var(--font-serif); }
+        .page-body.font-sans { font-family: var(--font-ui); }
+        .page-body p { margin-bottom: 0.9em; text-indent: 1.4em; }
+        .page-body p.no-indent { text-indent: 0; }
+        .page-body p.drop-cap::first-letter {
+            float: left;
+            font-family: var(--font-serif);
+            font-size: 3.1em;
+            line-height: 0.82;
+            padding-right: 0.14em;
+            padding-top: 0.06em;
+            font-weight: 700;
+            color: var(--dropcap-color);
+        }
+        .page-body p:last-child { margin-bottom: 0; }
+
+        .chapter-heading { text-align: center; padding: 4px 0 12px; margin-bottom: 14px; position: relative; }
+        .chapter-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ornament-color); margin-bottom: 4px; }
+        .chapter-heading h2 { font-family: var(--font-serif); font-size: 1.32em; line-height: 1.25; font-weight: 700; }
+        .chapter-ornament { margin-top: 8px; font-size: 11px; letter-spacing: 0.28em; color: var(--ornament-color); opacity: 0.85; }
+
+        .page-running-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-serif);
+            font-size: 12px;
+            color: var(--reader-muted);
+            padding-top: 9px;
+            margin-top: 12px;
+            border-top: 1px solid var(--reader-border);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .page-end-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--reader-muted);
+            padding: 20px;
+        }
+
+        .page-tap-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 10%;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .page-tap-zone.left { left: 0; justify-content: flex-start; padding-left: 8px; }
+        .page-tap-zone.right { right: 0; justify-content: flex-end; padding-right: 8px; }
+        .tap-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.22);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .page-tap-zone:hover .tap-arrow { opacity: 1; }
+
+        .reader-footer {
+            background: var(--reader-toolbar);
+            border-top: 1px solid var(--reader-border);
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .footer-center {
+            flex: 1;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .page-indicator { font-size: 12px; font-weight: 700; }
+        .progress-slider { width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px; }
+
+        #measure-box {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            visibility: hidden;
+            pointer-events: none;
+            z-index: -1;
+            line-height: 1.72;
+            text-align: justify;
+            hyphens: auto;
+            word-wrap: break-word;
+            box-sizing: border-box;
+        }
+        #measure-box p { margin-bottom: 0.9em; text-indent: 1.4em; }
+        #measure-box p.no-indent { text-indent: 0; }
+        #measure-box p:last-child { margin-bottom: 0; }
+
+        /* =========================================
+           5. MODAL & TOAST
+           ========================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.28);
+            color: #0f172a;
+        }
+
+        .modal-header { padding: 16px 22px; border-bottom: 1px solid var(--ui-border); display: flex; align-items: center; justify-content: space-between; }
+        .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--ui-border);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .modal-footer { padding: 14px 22px; border-top: 1px solid var(--ui-border); display: flex; justify-content: flex-end; gap: 10px; }
+
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 899px) {
+            .book-stage { padding: 10px 12px 8px; }
+            .book-spread { max-height: 76vh; }
+            .book-page, .flip-face { padding: 20px 22px 16px; }
+            .book-page.left-page { border-right: none; border-radius: 10px; }
+            .book-page.right-page, .spine-overlay-left { display: none !important; }
+            .under-shadow { width: 100%; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-banner { padding: 20px; }
+            .hero-banner h2 { font-size: 19px; }
+            .btn-label-hide-sm { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <!-- =========================================
+         TAMPILAN 1: BERANDA PERPUSTAKAAN
+         ========================================= -->
+    <div id="library-view">
+        <header class="navbar">
+            <div class="navbar-inner">
+                <div class="brand" id="brand-home">
+                    <div class="brand-icon">&#128214;</div>
+                    <div class="brand-text">
+                        <h1>Nusantara<span>Baca</span></h1>
+                        <p>Perpustakaan Digital 3D Anak &amp; Dewasa</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <div class="audience-switch" role="group" aria-label="Pilih mode pembaca">
+                        <button class="audience-btn active" data-audience="semua">Semua</button>
+                        <button class="audience-btn" data-audience="anak">&#129490; Anak</button>
+                        <button class="audience-btn" data-audience="dewasa">&#128218; Dewasa</button>
+                    </div>
+                    <button class="btn btn-primary" id="open-add-modal-btn">+ Tambah Buku</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="hero-banner" id="hero-banner">
+                <div>
+                    <h2 id="hero-title">Perpustakaan Nyaman untuk Keluarga</h2>
+                    <p id="hero-desc">Pilih Mode Anak untuk dongeng &amp; fabel edukatif dengan fitur bacakan suara, atau Mode Dewasa untuk novel romance, petualangan, dan slice of life dalam tampilan buku fisik 3D.</p>
+                </div>
+                <button class="btn" id="hero-continue-btn" style="background:#ffffff;color:#1e293b;">Mulai Baca Sekarang &rarr;</button>
+            </section>
+
+            <div class="controls-bar">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="search-input" placeholder="Cari judul buku atau penulis...">
+                </div>
+                <div class="genre-pills" id="genre-filters"></div>
+            </div>
+
+            <div class="novels-grid" id="novels-grid"></div>
+            <div class="empty-state hidden" id="empty-state">
+                <p style="font-size:15px;font-weight:700;margin-bottom:4px;">Buku tidak ditemukan</p>
+                <p style="font-size:13px;">Coba kata kunci lain atau ubah filter kategori.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>&copy; 2026 NusantaraBaca — Koleksi &amp; progres tersimpan lokal di browser.</span>
+            <button class="btn btn-outline" id="export-btn" style="padding:5px 10px;font-size:12px;">&#128190; Backup JSON</button>
+            <button class="btn btn-outline" id="import-btn" style="padding:5px 10px;font-size:12px;">&#128194; Impor JSON</button>
+            <input type="file" id="import-file-input" accept=".json" class="hidden">
+        </footer>
+    </div>
+
+    <!-- =========================================
+         TAMPILAN 2: MODE BACA BUKU FISIK 3D
+         ========================================= -->
+    <div id="reader-view" class="theme-light hidden">
+        <header class="reader-header">
+            <div class="reader-header-left">
+                <button class="icon-btn" id="back-to-catalog-btn" title="Kembali ke Katalog">
+                    &larr; <span class="btn-label-hide-sm">Katalog</span>
+                </button>
+                <button class="icon-btn" id="open-toc-btn" title="Daftar Isi & Penanda">
+                    &#9776; <span class="btn-label-hide-sm">Daftar Isi</span>
+                </button>
+                <div class="reader-book-info">
+                    <div class="reader-book-title" id="reader-book-title">Judul Buku</div>
+                    <div class="reader-chapter-name" id="reader-chapter-name">Bab 1</div>
+                </div>
+            </div>
+
+            <div class="reader-header-right">
+                <button class="icon-btn" id="tts-btn" title="Bacakan Halaman Ini (Suara)">
+                    <span id="tts-icon">&#128483;</span> <span class="btn-label-hide-sm" id="tts-label">Bacakan</span>
+                </button>
+                <button class="icon-btn" id="sound-toggle-btn" title="Suara Balik Kertas">
+                    <span id="sound-icon">&#128266;</span> <span class="btn-label-hide-sm" id="sound-label">Suara</span>
+                </button>
+                <button class="icon-btn" id="bookmark-btn" title="Tandai Halaman Ini">
+                    <span id="bookmark-icon">&#9734;</span> <span class="btn-label-hide-sm" id="bookmark-label">Tandai</span>
+                </button>
+                <button class="icon-btn" id="toggle-settings-btn" title="Pengaturan Tampilan">
+                    Aa <span class="btn-label-hide-sm">Tampilan</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="settings-popover hidden" id="settings-popover">
+            <div class="settings-group">
+                <span class="settings-label">Tema Baca</span>
+                <div class="settings-row cols-3">
+                    <button class="opt-btn" data-theme="light">Terang</button>
+                    <button class="opt-btn" data-theme="sepia">Sepia</button>
+                    <button class="opt-btn" data-theme="dark">Gelap</button>
+                </div>
+            </div>
+            <div class="settings-group">
+                <span class="settings-label">Ukuran Huruf</span>
+                <div class="settings-row cols-2">
+                    <button class="opt-btn" id="font-dec-btn">A- Perkecil</button>
+                    <button class="opt-btn" id="font-inc-btn">A+ Perbesar</button>
+                </div>
+            </div>
+            <div class="settings-group">
+                <span class="settings-label">Jenis Huruf</span>
+                <div class="settings-row cols-2">
+                    <button class="opt-btn" data-font="serif">Serif (Buku)</button>
+                    <button class="opt-btn" data-font="sans">Sans-Serif</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Daftar Isi & Penanda -->
+        <div class="toc-overlay hidden" id="toc-overlay"></div>
+        <aside class="toc-drawer hidden" id="toc-drawer">
+            <div class="toc-header">
+                <span>Navigasi Buku</span>
+                <button class="icon-btn" id="close-toc-btn">&times;</button>
+            </div>
+            <div class="toc-tabs">
+                <button class="toc-tab active" data-toc-tab="chapters">Daftar Bab</button>
+                <button class="toc-tab" data-toc-tab="bookmarks">Penanda</button>
+            </div>
+            <div class="toc-list" id="toc-list"></div>
+            <div class="toc-footer hidden" id="toc-user-footer">
+                <button class="btn btn-primary" id="open-add-chapter-btn" style="width:100%;">+ Tambah Bab Baru</button>
+            </div>
+        </aside>
+
+        <main class="book-stage">
+            <div class="swipe-hint">&#8592; Usap atau seret halaman untuk membalik kertas &#8594;</div>
+            <div class="book-spread" id="book-spread">
+                <div class="silk-ribbon hidden" id="silk-ribbon" aria-hidden="true"></div>
+                <div class="page-tap-zone left" id="tap-prev" title="Halaman Sebelumnya (←)">
+                    <span class="tap-arrow">&lsaquo;</span>
+                </div>
+
+                <article class="book-page left-page" id="left-page">
+                    <div class="spine-overlay-left"></div>
+                    <div class="page-running-header">
+                        <span id="left-header-title">Judul Buku</span>
+                        <span id="left-header-chapter">Bab 1</span>
+                    </div>
+                    <div class="page-body font-serif" id="left-page-body"></div>
+                    <div class="page-running-footer">
+                        <span id="left-page-num">1</span>
+                        <span>NusantaraBaca</span>
+                    </div>
+                </article>
+
+                <article class="book-page right-page" id="right-page">
+                    <div class="spine-overlay-right"></div>
+                    <div class="page-running-header">
+                        <span id="right-header-chapter">Bab 1</span>
+                        <span id="right-header-author">Penulis</span>
+                    </div>
+                    <div class="page-body font-serif" id="right-page-body"></div>
+                    <div class="page-running-footer">
+                        <span>NusantaraBaca</span>
+                        <span id="right-page-num">2</span>
+                    </div>
+                </article>
+
+                <div class="under-shadow right hidden" id="under-shadow-right"></div>
+                <div class="under-shadow left hidden" id="under-shadow-left"></div>
+
+                <div class="flip-sheet hidden" id="flip-sheet">
+                    <div class="flip-face flip-front">
+                        <div class="flip-sheen" id="flip-sheen-front"></div>
+                        <div class="page-running-header" id="flip-front-header"></div>
+                        <div class="page-body font-serif" id="flip-front-body"></div>
+                        <div class="page-running-footer" id="flip-front-footer"></div>
+                    </div>
+                    <div class="flip-face flip-back">
+                        <div class="flip-sheen" id="flip-sheen-back"></div>
+                        <div class="page-running-header" id="flip-back-header"></div>
+                        <div class="page-body font-serif" id="flip-back-body"></div>
+                        <div class="page-running-footer" id="flip-back-footer"></div>
+                    </div>
+                </div>
+
+                <div class="page-tap-zone right" id="tap-next" title="Halaman Berikutnya (→)">
+                    <span class="tap-arrow">&rsaquo;</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="reader-footer">
+            <button class="btn btn-outline" id="prev-page-btn">&larr; Sebelumnya</button>
+            <div class="footer-center">
+                <div class="page-indicator" id="page-indicator">Halaman 1–2 dari 10</div>
+                <input type="range" class="progress-slider" id="page-slider" min="0" max="9" value="0">
+            </div>
+            <button class="btn btn-primary" id="next-page-btn">Berikutnya &rarr;</button>
+        </footer>
+
+        <div id="measure-box"></div>
+    </div>
+
+    <!-- =========================================
+         MODAL TAMBAH BUKU BARU
+         ========================================= -->
+    <div class="modal-backdrop hidden" id="add-novel-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Tambah Buku Baru</h3>
+                <button class="icon-btn" id="close-add-modal-btn" style="color:#475569;">&times;</button>
+            </div>
+            <form id="add-novel-form" style="display:flex;flex-direction:column;overflow:hidden;flex:1;">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="new-title">Judul Buku *</label>
+                        <input type="text" id="new-title" required placeholder="Contoh: Petualangan Kelinci Pintar">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new-author">Penulis *</label>
+                            <input type="text" id="new-author" required placeholder="Nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-audience">Kategori Usia *</label>
+                            <select id="new-audience">
+                                <option value="anak">Anak-Anak (Ramah Anak)</option>
+                                <option value="dewasa">Dewasa / Umum</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-genre">Genre *</label>
+                        <select id="new-genre">
+                            <option value="Dongeng">Dongeng Anak</option>
+                            <option value="Fabel">Fabel</option>
+                            <option value="Edukasi">Edukasi</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Petualangan">Petualangan</option>
+                            <option value="Slice of Life">Slice of Life</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-synopsis">Sinopsis Singkat *</label>
+                        <textarea id="new-synopsis" rows="2" required placeholder="Gambaran singkat cerita..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-chapter-title">Judul Bab 1 *</label>
+                        <input type="text" id="new-chapter-title" required placeholder="Contoh: Pertemuan Pertama">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-chapter-content">Isi Cerita (pisahkan paragraf dengan Enter kosong) *</label>
+                        <textarea id="new-chapter-content" rows="5" required placeholder="Tulis cerita Anda di sini..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-add-modal-btn">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan &amp; Terbitkan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MODAL TAMBAH BAB LANJUTAN
+         ========================================= -->
+    <div class="modal-backdrop hidden" id="add-chapter-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Tambah Bab Baru</h3>
+                <button class="icon-btn" id="close-chapter-modal-btn" style="color:#475569;">&times;</button>
+            </div>
+            <form id="add-chapter-form" style="display:flex;flex-direction:column;overflow:hidden;flex:1;">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="ch-title">Judul Bab *</label>
+                        <input type="text" id="ch-title" required placeholder="Contoh: Petualangan Baru">
+                    </div>
+                    <div class="form-group">
+                        <label for="ch-content">Isi Bab (pisahkan paragraf dengan Enter kosong) *</label>
+                        <textarea id="ch-content" rows="6" required placeholder="Tulis lanjutan cerita di sini..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-chapter-modal-btn">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Bab</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           1. KOLEKSI BAWAAN (ANAK & DEWASA)
+           ========================================= */
+        const DEFAULT_NOVELS = [
+            {
+                id: 'si-kancil-dan-jembatan-awan',
+                title: 'Si Kancil dan Jembatan Awan',
+                author: 'Bunda Rara',
+                audience: 'anak',
+                genre: 'Fabel',
+                rating: '5.0',
+                coverGradient: 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #10b981 100%)',
+                synopsis: 'Kisah ceria seekor kancil kecil yang belajar bahwa saling membantu bersama teman-teman hutan jauh lebih kuat daripada bekerja sendirian.',
+                chapters: [
+                    {
+                        title: 'Pagi Cerah di Hutan Pelangi',
+                        content: `Suatu pagi yang cerah, embun masih berkilau di atas daun-daun hijau Hutan Pelangi. Si Kancil kecil melompat riang menuju sungai jernih untuk mencari buah beri manis kesukaannya.
+
+Di tepi sungai, ia melihat Tobi si Kura-Kura dan Pipit si Burung Kecil sedang duduk sambil memandang awan putih yang rendah di langit. "Ada apa, teman-teman? Mengapa kalian tampak bingung?" tanya Kancil ramah.
+
+"Buah mangga madu sudah matang di bukit seberang, tapi jembatan kayu kita baru saja hanyut terbawa hujan semalam," jawab Tobi pelan.
+
+Kancil tersenyum dan mengangguk. "Jangan sedih! Kalau kita bekerja bersama, pasti ada jalan untuk menyeberang ke bukit itu!"`
+                    },
+                    {
+                        title: 'Gotong Royong Teman Hutan',
+                        content: `Tak lama kemudian, Gajah Besar dan Monyet Lincah ikut datang membantu. Gajah mengangkat batang bambu yang kuat dengan belalainya, sementara Monyet mengikatnya dengan tali akar yang lentur.
+
+Pipit terbang ke sana kemari memberi aba-aba agar jembatan terpasang lurus dan aman. Kancil pun ikut membantu merapikan papan kayu kecil di sepanjang jalur.
+
+Sore harinya, jembatan baru itu selesai dibuat. Semua hewan bersorak gembira dan berbagi mangga madu bersama. Sejak hari itu, Kancil tahu bahwa gotong royong membuat pekerjaan berat menjadi ringan dan menyenangkan.`
+                    }
+                ]
+            },
+            {
+                id: 'petualangan-bintang-kecil',
+                title: 'Lentera Kunang-Kunang di Kebun Nenek',
+                author: 'Kak Dimas',
+                audience: 'anak',
+                genre: 'Dongeng',
+                rating: '4.9',
+                coverGradient: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #ec4899 100%)',
+                synopsis: 'Nadia menemukan sekumpulan kunang-kunang ramah di kebun belakang rumah nenek yang membantunya memahami pentingnya keberanian dan rasa syukur.',
+                chapters: [
+                    {
+                        title: 'Cahaya Kecil di Balik Bunga Melati',
+                        content: `Ketika malam tiba di desa tempat nenek tinggal, suasana menjadi sangat tenang dan sejuk. Awalnya Nadia merasa sedikit takut karena tidak ada lampu jalan seterang di kota.
+
+Nenek menggandeng tangan Nadia menuju teras belakang. Tiba-tiba, puluhan titik cahaya kuning keemasan terbang menari di antara rumpun bunga melati. "Lihat, Nadia. Itu teman-teman kunang-kunang yang selalu menjaga kebun kita," bisik Nenek lembut.
+
+Satu kunang-kunang paling terang melayang mendekat ke telapak tangan Nadia. Rasa takutnya perlahan berubah menjadi tawa riang.`
+                    },
+                    {
+                        title: 'Pesan Malam dari Kunang-Kunang',
+                        content: `Nadia duduk di kursi goyang sambil memperhatikan cahaya kecil yang berkedip teratur. Ia menyadari bahwa meski tubuh kunang-kunang sangat kecil, cahayanya mampu membuat malam yang gelap terasa indah dan hangat.
+
+Sebelum tidur, Nadia berjanji dalam hati untuk selalu berani mencoba hal baru dan menjadi anak yang membawa kebaikan bagi orang-orang di sekitarnya—seperti lentera kecil di kebun nenek.`
+                    }
+                ]
+            },
+            {
+                id: 'senja-di-dermaga-timur',
+                title: 'Senja di Dermaga Timur',
+                author: 'Raka Pradipta',
+                audience: 'dewasa',
+                genre: 'Romance',
+                rating: '4.9',
+                coverGradient: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 52%, #be123c 100%)',
+                synopsis: 'Pertemuan kembali antara seorang fotografer laut dan pelukis tua yang menyimpan surat tak terkirim selama tujuh tahun di pelabuhan kecil di ujung timur.',
+                chapters: [
+                    {
+                        title: 'Langit Jingga di Atas Kayu Tua',
+                        content: `Angin laut berembus pelan membawa aroma garam dan kayu basah ketika Arga menuruni tangga bus di terminal pelabuhan kecil itu. Langit di ufuk timur mulai berubah menjadi semburat jingga keemasan yang memantul di permukaan ombak tenang. Sudah tujuh tahun sejak ia terakhir kali menginjakkan kaki di dermaga ini, namun suara camar dan derit tali tambat perahu masih terdengar persis sama seperti dalam ingatannya.
+
+Ia merapatkan tali tas kameranya dan berjalan menyusuri papan dermaga yang sedikit lapuk. Di sepanjang tepian, para nelayan baru saja merapikan jaring mereka sambil bersenda gurau. Arga berhenti di bangku kayu paling ujung—tempat di mana dulu ia sering menghabiskan sore bersama Laras, sebelum sebuah keputusan mendadak memisahkan langkah mereka ke dua kota yang berbeda.
+
+"Kamu masih suka datang tepat saat matahari mulai tenggelam," sebuah suara yang sangat dikenalnya terdengar dari arah belakang.
+
+Arga menoleh dengan jantung berdegup sedikit lebih cepat. Di sana, berdiri seorang perempuan mengenakan gaun katun berwarna krem dengan rambut yang kini dipotong sebahu. Di tangannya tergantung sebuah tas kanvas kecil yang tampak penuh dengan kuas dan buku sketsa. Senyum tipisnya tidak berubah sedikit pun meski waktu telah berlalu begitu jauh.
+
+"Laras," ucap Arga pelan, seolah takut suara itu akan membuyarkan bayangan di hadapannya. "Aku tidak menyangka masih bisa bertemu kamu di sini. Surat terakhirku..."
+
+Laras melangkah mendekat dan duduk di sampingnya, membiarkan pandangan mereka berdua menyatu dengan garis cakrawala yang kian memerah. "Aku menyimpannya di dalam kotak kayu dekat jendela. Bukan karena aku lupa membalas, Ga, tapi karena setiap kali aku mulai menulis, aku selalu berharap kamu sendiri yang datang untuk mendengar jawabannya secara langsung."`
+                    },
+                    {
+                        title: 'Surat yang Tersimpan Tujuh Tahun',
+                        content: `Malam turun dengan perlahan, menggantikan warna jingga menjadi biru tua bertabur bintang. Mereka berjalan menuju sebuah kedai teh hangat yang terletak tidak jauh dari mercusuar. Lampu-lampu kuning temaram menggantung di teras kedai, menciptakan suasana hangat yang membuat percakapan mengalir tanpa terasa canggung.
+
+Di atas meja kayu bundar, Laras mengeluarkan sebuah amplop berwarna gading yang tepiannya sudah sedikit menguning. Di bagian depan, tulisan tangan Arga dari tujuh tahun silam masih terbaca jelas.
+
+"Kenapa belum kamu buka?" tanya Arga sambil menatap amplop itu dengan perasaan campur aduk.
+
+"Karena aku tahu isinya adalah perpisahan," jawab Laras jujur. "Saat itu aku belum siap membaca kalimat yang mungkin akan membuatku berhenti menunggumu."
+
+Arga menghela napas panjang, lalu meraih amplop itu dan membukanya sendiri. Tidak ada kalimat perpisahan di sana. Yang tertulis hanyalah sebuah janji singkat bahwa seberapa jauh pun ia pergi memotret samudra dunia, pelabuhan terbaik untuk pulang tetaplah tempat di mana Laras berada.`
+                    },
+                    {
+                        title: 'Pelabuhan yang Sama',
+                        content: `Keesokan paginya, kabut tipis masih menggantung di atas permukaan laut ketika Arga dan Laras kembali berjalan di sepanjang pantai berpasir putih.
+
+"Aku ingin memotret bagaimana warna langit di sini berubah setiap hari selama setahun ke depan," ujar Arga sambil tersenyum mantap. "Mungkin juga melukis bersama seseorang yang selama tujuh tahun ini sudah sabar menunggu di ujung dermaga."
+
+Laras membalas senyum itu tanpa ragu. Di antara semilir angin pagi dan deburan ombak yang bersahutan, keduanya akhirnya mengerti bahwa waktu tidak pernah benar-benar memisahkan dua hati yang ditakdirkan pulang ke tempat yang sama.`
+                    }
+                ]
+            },
+            {
+                id: 'jejak-langit-nusantara',
+                title: 'Jejak Langit Nusantara',
+                author: 'Nanda Kirana',
+                audience: 'dewasa',
+                genre: 'Petualangan',
+                rating: '4.8',
+                coverGradient: 'linear-gradient(135deg, #059669 0%, #0d9488 48%, #0369a1 100%)',
+                synopsis: 'Ekspedisi rahasia seorang kartografer muda melintasi kepulauan terpencil untuk menemukan kompas kuno peninggalan pelaut masa lampau.',
+                chapters: [
+                    {
+                        title: 'Peta Perkamen di Ruang Arsip',
+                        content: `Hujan deras mengguyur atap perpustakaan tua di sudut kota ketika Bima menemukan sebuah tabung kuningan tersembunyi di balik rak buku sejarah maritim. Debu tebal yang menyelimuti tabung itu menandakan bahwa tidak ada satu pun tangan manusia yang pernah menyentuhnya selama lebih dari setengah abad.
+
+Dengan hati-hati, Bima membuka tutup tabung itu. Dari dalamnya keluar gulungan perkamen yang dibuat dari serat kulit kayu halus. Garis-garis tinta keemasan pada peta itu tampak berpendar samar, menggambarkan deretan pulau yang tidak pernah muncul di peta satelit modern mana pun.`
+                    },
+                    {
+                        title: 'Menembus Selat Berawan',
+                        content: `Lima hari perjalanan menggunakan perahu kayu layar dua membawa Bima, Pak Darmo, dan Sari ke perairan berkabut tebal. Jarum kompas di saku Bima bergetar hebat, namun perkamen kuno itu mengarahkan mereka ke sebuah pulau hijau dengan air terjun kembar yang jatuh langsung ke lautan.`
+                    }
+                ]
+            },
+            {
+                id: 'kopi-terakhir-di-sudut-kota',
+                title: 'Kopi Terakhir di Sudut Kota',
+                author: 'Dimas Arya',
+                audience: 'dewasa',
+                genre: 'Slice of Life',
+                rating: '4.7',
+                coverGradient: 'linear-gradient(135deg, #334155 0%, #475569 45%, #78350f 100%)',
+                synopsis: 'Kisah hangat tentang sebuah kedai kopi kecil yang hanya buka selepas senja, di mana setiap pengunjung meninggalkan rahasia kecil di atas tisu meja.',
+                chapters: [
+                    {
+                        title: 'Lonceng Kuningan di Pintu Kaca',
+                        content: `Tidak ada papan nama besar yang menandai keberadaan kedai kopi milik Pak Hendra di ujung gang kecil itu. Hanya sebuah lonceng kuningan tua di atas pintu kaca buram dan aroma biji kopi sangrai yang hangat.
+
+"Di sini, setiap orang boleh menuliskan satu hal yang paling ingin mereka lepaskan malam ini," kata Pak Hendra sambil meletakkan cangkir cokelat hangat di hadapan Tari.`
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================
+           2. STATE APLIKASI & UTILITAS
+           ========================================= */
+        let novels = [];
+        let userNovels = [];
+        let readingProgress = {};
+        let bookmarkedPages = {};
+        let selectedAudience = 'semua';
+        let selectedGenre = 'Semua';
+        let tocTab = 'chapters';
+        let currentNovel = null;
+        let currentPages = [];
+        let currentPageIndex = 0;
+
+        let settings = {
+            theme: 'light',
+            fontFamily: 'serif',
+            fontSize: 16,
+            soundEnabled: true
+        };
+
+        let isAnimating = false;
+        let dragState = null;
+        let audioCtx = null;
+        let isSpeaking = false;
+
+        function safeGetStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        function isSpreadMode() {
+            return window.innerWidth >= 900;
+        }
+
+        /* =========================================
+           3. EFEK SUARA KERTAS & BACA SUARA (TTS)
+           ========================================= */
+        function playPaperSound() {
+            if (!settings.soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+
+                const duration = 0.22;
+                const length = Math.floor(audioCtx.sampleRate * duration);
+                const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < length; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.sin((i / length) * Math.PI) * 0.35;
+                }
+                const src = audioCtx.createBufferSource();
+                src.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + duration);
+                filter.Q.value = 1.2;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.09, audioCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                src.start();
+            } catch (err) {}
+        }
+
+        function stopSpeaking() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            isSpeaking = false;
+            const btn = document.getElementById('tts-btn');
+            if (btn) btn.classList.remove('speaking');
+            const lbl = document.getElementById('tts-label');
+            if (lbl) lbl.textContent = 'Bacakan';
+        }
+
+        function toggleReadAloud() {
+            if (!('speechSynthesis' in window)) {
+                showToast('Browser tidak mendukung fitur suara (TTS)');
+                return;
+            }
+            if (isSpeaking) {
+                stopSpeaking();
+                return;
+            }
+            const leftText = document.getElementById('left-page-body').innerText || '';
+            const rightText = isSpreadMode() ? (document.getElementById('right-page-body').innerText || '') : '';
+            const fullText = (leftText + ' ' + rightText).trim();
+            if (!fullText) return;
+
+            const utter = new SpeechSynthesisUtterance(fullText);
+            utter.lang = 'id-ID';
+            utter.rate = (currentNovel && currentNovel.audience === 'anak') ? 0.92 : 1.0;
+            utter.onend = stopSpeaking;
+            utter.onerror = stopSpeaking;
+            isSpeaking = true;
+            document.getElementById('tts-btn').classList.add('speaking');
+            document.getElementById('tts-label').textContent = 'Berhenti';
+            window.speechSynthesis.speak(utter);
+        }
+
+        /* =========================================
+           4. INISIALISASI & EVENT LISTENERS
+           ========================================= */
+        function init() {
+            userNovels = safeGetStorage('nb_user_novels_v4', []);
+            novels = [...userNovels, ...DEFAULT_NOVELS];
+            readingProgress = safeGetStorage('nb_progress_v4', {});
+            bookmarkedPages = safeGetStorage('nb_bookmarks_v4', {});
+            const savedSettings = safeGetStorage('nb_settings_v4', null);
+            if (savedSettings) settings = { ...settings, ...savedSettings };
+
+            bindEvents();
+            applyAudienceUI();
+            renderGenreFilters();
+            renderCatalog();
+            applyReaderSettings();
+            updateHeroButton();
+        }
+
+        function applyAudienceUI() {
+            document.body.classList.toggle('mode-anak', selectedAudience === 'anak');
+            document.querySelectorAll('.audience-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.audience === selectedAudience);
+            });
+            const title = document.getElementById('hero-title');
+            const desc = document.getElementById('hero-desc');
+            if (selectedAudience === 'anak') {
+                title.textContent = 'Sudut Baca Anak Ceria';
+                desc.textContent = 'Kumpulan dongeng, fabel, dan cerita edukatif ramah anak. Klik tombol Bacakan di dalam buku agar cerita dapat didengarkan dengan suara!';
+            } else if (selectedAudience === 'dewasa') {
+                title.textContent = 'Ruang Baca Dewasa & Umum';
+                desc.textContent = 'Nikmati koleksi novel romance, petualangan, dan slice of life dengan sensasi membalik halaman buku cetak 3D.';
+            } else {
+                title.textContent = 'Perpustakaan Nyaman untuk Keluarga';
+                desc.textContent = 'Pilih Mode Anak untuk dongeng & fabel edukatif dengan fitur bacakan suara, atau Mode Dewasa untuk novel dalam tampilan buku fisik 3D.';
+            }
+        }
+
+        function updateHeroButton() {
+            const btn = document.getElementById('hero-continue-btn');
+            const lastId = safeGetStorage('nb_last_novel_v4', null);
+            const hasLast = lastId && novels.some(n => n.id === lastId);
+            btn.textContent = hasLast ? 'Lanjutkan Membaca →' : 'Mulai Baca Sekarang →';
+        }
+
+        function bindEvents() {
+            document.getElementById('brand-home').addEventListener('click', () => {
+                selectedGenre = 'Semua';
+                document.getElementById('search-input').value = '';
+                renderGenreFilters();
+                renderCatalog();
+            });
+
+            document.querySelectorAll('.audience-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedAudience = btn.dataset.audience;
+                    selectedGenre = 'Semua';
+                    applyAudienceUI();
+                    renderGenreFilters();
+                    renderCatalog();
+                });
+            });
+
+            document.getElementById('hero-continue-btn').addEventListener('click', () => {
+                const lastId = safeGetStorage('nb_last_novel_v4', null);
+                const pool = novels.filter(n => selectedAudience === 'semua' || (n.audience || 'dewasa') === selectedAudience);
+                const target = (lastId && pool.find(n => n.id === lastId)) ? lastId : (pool[0] ? pool[0].id : null);
+                if (target) openReader(target);
+            });
+
+            document.getElementById('search-input').addEventListener('input', renderCatalog);
+
+            // Modal Tambah Buku
+            document.getElementById('open-add-modal-btn').addEventListener('click', () => {
+                document.getElementById('add-novel-modal').classList.remove('hidden');
+            });
+            document.getElementById('close-add-modal-btn').addEventListener('click', closeAddModal);
+            document.getElementById('cancel-add-modal-btn').addEventListener('click', closeAddModal);
+            document.getElementById('add-novel-form').addEventListener('submit', handleAddNovelSubmit);
+
+            // Modal Tambah Bab
+            document.getElementById('open-add-chapter-btn').addEventListener('click', () => {
+                closeToc();
+                document.getElementById('add-chapter-modal').classList.remove('hidden');
+            });
+            document.getElementById('close-chapter-modal-btn').addEventListener('click', () => {
+                document.getElementById('add-chapter-modal').classList.add('hidden');
+            });
+            document.getElementById('cancel-chapter-modal-btn').addEventListener('click', () => {
+                document.getElementById('add-chapter-modal').classList.add('hidden');
+            });
+            document.getElementById('add-chapter-form').addEventListener('submit', handleAddChapterSubmit);
+
+            // Backup & Impor JSON
+            document.getElementById('export-btn').addEventListener('click', exportLibraryJson);
+            document.getElementById('import-btn').addEventListener('click', () => {
+                document.getElementById('import-file-input').click();
+            });
+            document.getElementById('import-file-input').addEventListener('change', importLibraryJson);
+
+            // Reader Controls
+            document.getElementById('back-to-catalog-btn').addEventListener('click', closeReader);
+            document.getElementById('prev-page-btn').addEventListener('click', () => triggerFlip(-1));
+            document.getElementById('next-page-btn').addEventListener('click', () => triggerFlip(1));
+            document.getElementById('tap-prev').addEventListener('click', (e) => { e.stopPropagation(); triggerFlip(-1); });
+            document.getElementById('tap-next').addEventListener('click', (e) => { e.stopPropagation(); triggerFlip(1); });
+            document.getElementById('tts-btn').addEventListener('click', toggleReadAloud);
+
+            document.getElementById('page-slider').addEventListener('input', (e) => {
+                if (isAnimating) return;
+                stopSpeaking();
+                currentPageIndex = parseInt(e.target.value, 10) || 0;
+                renderSpread();
+            });
+
+            document.getElementById('open-toc-btn').addEventListener('click', openToc);
+            document.getElementById('close-toc-btn').addEventListener('click', closeToc);
+            document.getElementById('toc-overlay').addEventListener('click', closeToc);
+            document.querySelectorAll('.toc-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tocTab = tab.dataset.tocTab;
+                    document.querySelectorAll('.toc-tab').forEach(t => t.classList.toggle('active', t === tab));
+                    renderToc();
+                });
+            });
+            document.getElementById('bookmark-btn').addEventListener('click', toggleBookmark);
+
+            document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+                settings.soundEnabled = !settings.soundEnabled;
+                safeSetStorage('nb_settings_v4', settings);
+                applyReaderSettings();
+                showToast(settings.soundEnabled ? 'Suara balik kertas aktif' : 'Suara balik kertas nonaktif');
+                if (settings.soundEnabled) playPaperSound();
+            });
+
+            document.getElementById('toggle-settings-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('settings-popover').classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (e) => {
+                const pop = document.getElementById('settings-popover');
+                if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('#toggle-settings-btn')) {
+                    pop.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('[data-theme]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    settings.theme = btn.dataset.theme;
+                    safeSetStorage('nb_settings_v4', settings);
+                    applyReaderSettings();
+                });
+            });
+
+            document.querySelectorAll('[data-font]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    settings.fontFamily = btn.dataset.font;
+                    safeSetStorage('nb_settings_v4', settings);
+                    applyReaderSettings();
+                    repaginateKeepPosition();
+                });
+            });
+
+            document.getElementById('font-dec-btn').addEventListener('click', () => {
+                if (settings.fontSize > 13) {
+                    settings.fontSize -= 1;
+                    safeSetStorage('nb_settings_v4', settings);
+                    applyReaderSettings();
+                    repaginateKeepPosition();
+                }
+            });
+
+            document.getElementById('font-inc-btn').addEventListener('click', () => {
+                if (settings.fontSize < 24) {
+                    settings.fontSize += 1;
+                    safeSetStorage('nb_settings_v4', settings);
+                    applyReaderSettings();
+                    repaginateKeepPosition();
+                }
+            });
+
+            const spreadEl = document.getElementById('book-spread');
+            spreadEl.addEventListener('pointerdown', onPointerDown);
+            window.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', onPointerUp);
+            window.addEventListener('pointercancel', onPointerUp);
+
+            window.addEventListener('keydown', (e) => {
+                if (document.getElementById('reader-view').classList.contains('hidden')) return;
+                if (e.key === 'ArrowRight') triggerFlip(1);
+                if (e.key === 'ArrowLeft') triggerFlip(-1);
+                if (e.key === 'Escape') {
+                    closeToc();
+                    document.getElementById('settings-popover').classList.add('hidden');
+                }
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (!document.getElementById('reader-view').classList.contains('hidden') && currentNovel) {
+                        repaginateKeepPosition();
+                    }
+                }, 160);
+            });
+        }
+
+        /* =========================================
+           5. SINGLE SMOOTH 3D FLIP ENGINE
+           ========================================= */
+        function getPageMarkup(pageIndex) {
+            const spread = isSpreadMode();
+            const data = currentPages[pageIndex];
+            if (!data) {
+                return {
+                    header: `<span>Selesai</span><span>${escapeHtml(currentNovel.author)}</span>`,
+                    body: `<div class="page-end-card"><div style="font-size:38px;margin-bottom:10px;">&#128218;</div><p style="font-weight:700;font-size:15px;margin-bottom:4px;">Akhir Cerita</p><p style="font-size:12px;">Terima kasih telah membaca ${escapeHtml(currentNovel.title)}.</p></div>`,
+                    footer: `<span>NusantaraBaca</span><span></span>`
+                };
+            }
+            const isRight = spread && (pageIndex % 2 === 1);
+            return {
+                header: isRight
+                    ? `<span>Bab ${data.chapterIndex + 1}</span><span>${escapeHtml(currentNovel.author)}</span>`
+                    : `<span>${escapeHtml(currentNovel.title)}</span><span>Bab ${data.chapterIndex + 1}</span>`,
+                body: data.html,
+                footer: isRight
+                    ? `<span>NusantaraBaca</span><span>${pageIndex + 1}</span>`
+                    : `<span>${pageIndex + 1}</span><span>NusantaraBaca</span>`
+            };
+        }
+
+        function fillFlipFace(prefix, markup) {
+            document.getElementById(`${prefix}-header`).innerHTML = markup.header;
+            const bodyEl = document.getElementById(`${prefix}-body`);
+            bodyEl.innerHTML = markup.body;
+            bodyEl.className = `page-body ${settings.fontFamily === 'serif' ? 'font-serif' : 'font-sans'}`;
+            bodyEl.style.fontSize = settings.fontSize + 'px';
+            document.getElementById(`${prefix}-footer`).innerHTML = markup.footer;
+        }
+
+        function prepareFlipSheet(direction) {
+            const spread = isSpreadMode();
+            const sheet = document.getElementById('flip-sheet');
+            sheet.classList.remove('hidden', 'dir-next', 'dir-prev', 'single-mode');
+            sheet.style.transition = 'none';
+            sheet.style.transform = 'rotateY(0deg)';
+            if (!spread) sheet.classList.add('single-mode');
+            sheet.classList.add(direction > 0 ? 'dir-next' : 'dir-prev');
+
+            if (direction > 0) {
+                fillFlipFace('flip-front', getPageMarkup(spread ? currentPageIndex + 1 : currentPageIndex));
+                fillFlipFace('flip-back', getPageMarkup(spread ? currentPageIndex + 2 : currentPageIndex + 1));
+                const revealTarget = spread ? document.getElementById('right-page-body') : document.getElementById('left-page-body');
+                revealTarget.innerHTML = getPageMarkup(spread ? currentPageIndex + 3 : currentPageIndex + 1).body;
+                document.getElementById('under-shadow-right').classList.remove('hidden');
+                document.getElementById('under-shadow-left').classList.add('hidden');
+            } else {
+                fillFlipFace('flip-front', getPageMarkup(currentPageIndex));
+                fillFlipFace('flip-back', getPageMarkup(currentPageIndex - 1));
+                document.getElementById('left-page-body').innerHTML = getPageMarkup(spread ? currentPageIndex - 2 : currentPageIndex - 1).body;
+                document.getElementById('under-shadow-left').classList.remove('hidden');
+                document.getElementById('under-shadow-right').classList.add('hidden');
+            }
+            void sheet.offsetWidth;
+        }
+
+        function updateFlipVisual(direction, progress) {
+            const p = Math.max(0, Math.min(1, progress));
+            const angle = direction > 0 ? -(p * 180) : (p * 180);
+            const curve = Math.sin(p * Math.PI);
+            const sheet = document.getElementById('flip-sheet');
+            sheet.style.transform = `translateY(${-curve * 8}px) scale(${1 + curve * 0.014}) rotateY(${angle}deg)`;
+            sheet.style.boxShadow = `${(direction > 0 ? -1 : 1) * curve * 24}px 14px ${20 + curve * 32}px rgba(15, 10, 5, ${0.14 + curve * 0.28})`;
+            document.getElementById('flip-sheen-front').style.opacity = String(curve * 0.9);
+            document.getElementById('flip-sheen-back').style.opacity = String(curve * 0.9);
+            const underEl = direction > 0 ? document.getElementById('under-shadow-right') : document.getElementById('under-shadow-left');
+            underEl.style.opacity = String((1 - p) * 0.92);
+        }
+
+        function finishFlipAnimation(direction, shouldComplete) {
+            isAnimating = true;
+            const step = isSpreadMode() ? 2 : 1;
+            const sheet = document.getElementById('flip-sheet');
+            const underEl = direction > 0 ? document.getElementById('under-shadow-right') : document.getElementById('under-shadow-left');
+            if (shouldComplete) {
+                stopSpeaking();
+                playPaperSound();
+            }
+
+            sheet.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease';
+            underEl.style.transition = 'opacity 0.42s ease';
+            updateFlipVisual(direction, shouldComplete ? 1 : 0);
+            underEl.style.opacity = '0';
+
+            setTimeout(() => {
+                if (shouldComplete) {
+                    currentPageIndex = Math.max(0, Math.min(currentPages.length - 1, currentPageIndex + (direction * step)));
+                }
+                sheet.classList.add('hidden');
+                sheet.style.transition = 'none';
+                sheet.style.transform = 'rotateY(0deg)';
+                sheet.style.boxShadow = 'none';
+                document.getElementById('under-shadow-right').classList.add('hidden');
+                document.getElementById('under-shadow-left').classList.add('hidden');
+                renderSpread();
+                renderToc();
+                isAnimating = false;
+            }, 435);
+        }
+
+        function triggerFlip(direction) {
+            if (isAnimating || !currentNovel) return;
+            const step = isSpreadMode() ? 2 : 1;
+            const target = currentPageIndex + (direction * step);
+            if (target < 0 || target >= currentPages.length) return;
+            prepareFlipSheet(direction);
+            updateFlipVisual(direction, 0);
+            requestAnimationFrame(() => finishFlipAnimation(direction, true));
+        }
+
+        function onPointerDown(e) {
+            if (isAnimating || !currentNovel) return;
+            if (e.target.closest('.page-tap-zone')) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const rect = document.getElementById('book-spread').getBoundingClientRect();
+            dragState = { startX: e.clientX, startTime: Date.now(), width: rect.width, direction: 0, progress: 0, prepared: false };
+            document.getElementById('book-spread').classList.add('dragging');
+        }
+
+        function onPointerMove(e) {
+            if (!dragState) return;
+            const dx = e.clientX - dragState.startX;
+            if (!dragState.prepared && Math.abs(dx) > 10) {
+                const dir = dx < 0 ? 1 : -1;
+                const step = isSpreadMode() ? 2 : 1;
+                const target = currentPageIndex + (dir * step);
+                if (target < 0 || target >= currentPages.length) return;
+                dragState.direction = dir;
+                prepareFlipSheet(dir);
+                dragState.prepared = true;
+            }
+            if (dragState.prepared && dragState.direction !== 0) {
+                const effectiveWidth = Math.max(160, isSpreadMode() ? dragState.width * 0.5 : dragState.width * 0.85);
+                const raw = dragState.direction > 0 ? (-dx / effectiveWidth) : (dx / effectiveWidth);
+                dragState.progress = Math.max(0, Math.min(1, raw));
+                updateFlipVisual(dragState.direction, dragState.progress);
+            }
+        }
+
+        function onPointerUp() {
+            if (!dragState) return;
+            document.getElementById('book-spread').classList.remove('dragging');
+            if (dragState.prepared && dragState.direction !== 0) {
+                const elapsed = Math.max(1, Date.now() - dragState.startTime);
+                const shouldComplete = dragState.progress > 0.25 || (elapsed < 260 && dragState.progress > 0.08);
+                const dir = dragState.direction;
+                dragState = null;
+                finishFlipAnimation(dir, shouldComplete);
+            } else {
+                dragState = null;
+            }
+        }
+
+        /* =========================================
+           6. RENDER KATALOG PERPUSTAKAAN
+           ========================================= */
+        function renderGenreFilters() {
+            const baseGenres = selectedAudience === 'anak'
+                ? ['Semua', 'Dongeng', 'Fabel', 'Edukasi']
+                : selectedAudience === 'dewasa'
+                    ? ['Semua', 'Romance', 'Petualangan', 'Slice of Life']
+                    : ['Semua', 'Dongeng', 'Fabel', 'Edukasi', 'Romance', 'Petualangan', 'Slice of Life'];
+
+            const container = document.getElementById('genre-filters');
+            container.innerHTML = '';
+            baseGenres.forEach(genre => {
+                const btn = document.createElement('button');
+                btn.className = 'pill' + (selectedGenre === genre ? ' active' : '');
+                btn.textContent = genre;
+                btn.addEventListener('click', () => {
+                    selectedGenre = genre;
+                    renderGenreFilters();
+                    renderCatalog();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderCatalog() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const filtered = novels.filter(n => {
+                const aud = n.audience || 'dewasa';
+                const matchAud = selectedAudience === 'semua' || aud === selectedAudience;
+                const matchGenre = selectedGenre === 'Semua' || n.genre === selectedGenre;
+                const matchQuery = !query || n.title.toLowerCase().includes(query) || n.author.toLowerCase().includes(query);
+                return matchAud && matchGenre && matchQuery;
+            });
+
+            const grid = document.getElementById('novels-grid');
+            const empty = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            filtered.forEach(novel => {
+                const aud = novel.audience || 'dewasa';
+                const isUserBook = novel.id.startsWith('user-');
+                const prog = readingProgress[novel.id];
+                const hasProgress = prog && typeof prog.pageIndex === 'number' && prog.totalPages > 0;
+                const progressText = hasProgress ? `Hal ${prog.pageIndex + 1}/${prog.totalPages}` : `${novel.chapters.length} Bab`;
+                const btnText = hasProgress ? 'Lanjut Baca' : 'Baca Sekarang';
+
+                const card = document.createElement('article');
+                card.className = 'novel-card';
+                card.innerHTML = `
+                    <div class="novel-cover" style="background: ${novel.coverGradient};">
+                        <div class="cover-top">
+                            <div class="cover-badges">
+                                <span class="cover-age ${aud}">${aud === 'anak' ? 'Anak' : 'Dewasa'}</span>
+                                <span class="cover-badge">${escapeHtml(novel.genre)}</span>
+                            </div>
+                            <span class="cover-rating">&#9733; ${escapeHtml(novel.rating || 'Baru')}</span>
+                        </div>
+                        <div class="cover-title-wrap">
+                            <div class="cover-title">${escapeHtml(novel.title)}</div>
+                            <div class="cover-author">Oleh ${escapeHtml(novel.author)}</div>
+                        </div>
+                    </div>
+                    <div class="novel-body">
+                        <p class="novel-synopsis">${escapeHtml(novel.synopsis)}</p>
+                        <div class="novel-meta">
+                            <span>${novel.chapters.length} Bab</span>
+                            <span class="progress-badge">${progressText}</span>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn btn-primary read-btn" style="flex:1;">${btnText} &rarr;</button>
+                            ${isUserBook ? `<button type="button" class="btn btn-danger del-btn" title="Hapus buku ini">&#128465;</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                card.querySelector('.read-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openReader(novel.id);
+                });
+                const delBtn = card.querySelector('.del-btn');
+                if (delBtn) {
+                    delBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteUserNovel(novel.id);
+                    });
+                }
+                card.addEventListener('click', () => openReader(novel.id));
+                grid.appendChild(card);
+            });
+        }
+
+        function deleteUserNovel(id) {
+            if (!confirm('Hapus buku ini dari perpustakaan?')) return;
+            userNovels = userNovels.filter(n => n.id !== id);
+            novels = [...userNovels, ...DEFAULT_NOVELS];
+            safeSetStorage('nb_user_novels_v4', userNovels);
+            renderCatalog();
+            showToast('Buku berhasil dihapus');
+        }
+
+        /* =========================================
+           7. MODE BACA & PAGINASI
+           ========================================= */
+        function openReader(novelId) {
+            const found = novels.find(n => n.id === novelId);
+            if (!found) return;
+            stopSpeaking();
+            currentNovel = found;
+            safeSetStorage('nb_last_novel_v4', found.id);
+            document.getElementById('library-view').classList.add('hidden');
+            document.getElementById('reader-view').classList.remove('hidden');
+            document.getElementById('settings-popover').classList.add('hidden');
+            closeToc();
+            applyReaderSettings();
+
+            requestAnimationFrame(() => {
+                paginateCurrentNovel();
+                const saved = readingProgress[currentNovel.id];
+                currentPageIndex = (saved && typeof saved.pageIndex === 'number')
+                    ? Math.min(saved.pageIndex, Math.max(0, currentPages.length - 1))
+                    : 0;
+                renderSpread();
+                renderToc();
+            });
+        }
+
+        function closeReader() {
+            stopSpeaking();
+            document.getElementById('reader-view').classList.add('hidden');
+            document.getElementById('library-view').classList.remove('hidden');
+            document.getElementById('settings-popover').classList.add('hidden');
+            closeToc();
+            renderCatalog();
+            updateHeroButton();
+        }
+
+        function applyReaderSettings() {
+            const rv = document.getElementById('reader-view');
+            rv.classList.remove('theme-light', 'theme-sepia', 'theme-dark');
+            rv.classList.add(`theme-${settings.theme}`);
+            const fontClass = settings.fontFamily === 'serif' ? 'font-serif' : 'font-sans';
+            ['left-page-body', 'right-page-body'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('font-serif', 'font-sans');
+                el.classList.add(fontClass);
+                el.style.fontSize = settings.fontSize + 'px';
+            });
+            document.querySelectorAll('[data-theme]').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === settings.theme));
+            document.querySelectorAll('[data-font]').forEach(btn => btn.classList.toggle('active', btn.dataset.font === settings.fontFamily));
+            document.getElementById('sound-icon').innerHTML = settings.soundEnabled ? '&#128266;' : '&#128263;';
+            document.getElementById('sound-label').textContent = settings.soundEnabled ? 'Suara' : 'Bisu';
+        }
+
+        function repaginateKeepPosition() {
+            if (!currentNovel) return;
+            const ratio = currentPages.length > 1 ? currentPageIndex / (currentPages.length - 1) : 0;
+            requestAnimationFrame(() => {
+                paginateCurrentNovel();
+                currentPageIndex = Math.round(ratio * Math.max(0, currentPages.length - 1));
+                renderSpread();
+                renderToc();
+            });
+        }
+
+        function paginateCurrentNovel() {
+            const leftBody = document.getElementById('left-page-body');
+            const measure = document.getElementById('measure-box');
+            const width = Math.max(200, leftBody.clientWidth || 380);
+            const height = Math.max(180, (leftBody.clientHeight || 420) - 6);
+
+            measure.style.width = width + 'px';
+            measure.style.fontFamily = settings.fontFamily === 'serif' ? 'var(--font-serif)' : 'var(--font-ui)';
+            measure.style.fontSize = settings.fontSize + 'px';
+            measure.innerHTML = '';
+            currentPages = [];
+
+            currentNovel.chapters.forEach((chapter, chIdx) => {
+                const headingHtml = `
+                    <div class="chapter-heading">
+                        <div class="chapter-kicker">Bab ${chIdx + 1}</div>
+                        <h2>${escapeHtml(chapter.title)}</h2>
+                        <div class="chapter-ornament">&#10022; &mdash; &#10022;</div>
+                    </div>
+                `;
+                const paragraphs = chapter.content.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+                let pageHtml = headingHtml;
+                let firstAfterHeading = true;
+
+                paragraphs.forEach(para => {
+                    const pClass = firstAfterHeading ? ' class="no-indent drop-cap"' : '';
+                    const pHtml = `<p${pClass}>${escapeHtml(para).replace(/\n/g, '<br>')}</p>`;
+                    measure.innerHTML = pageHtml + pHtml;
+
+                    if (measure.scrollHeight > height && pageHtml !== headingHtml) {
+                        currentPages.push({ chapterIndex: chIdx, chapterTitle: chapter.title, html: pageHtml });
+                        pageHtml = `<p>${escapeHtml(para).replace(/\n/g, '<br>')}</p>`;
+                        measure.innerHTML = pageHtml;
+                        firstAfterHeading = false;
+                    } else if (measure.scrollHeight > height && pageHtml === headingHtml) {
+                        const sentences = para.match(/[^.!?]+[.!?]+[\s]*/g) || [para];
+                        let chunk = '';
+                        sentences.forEach(s => {
+                            measure.innerHTML = pageHtml + `<p class="no-indent drop-cap">${escapeHtml(chunk + s)}</p>`;
+                            if (measure.scrollHeight > height && chunk.trim().length > 0) {
+                                currentPages.push({ chapterIndex: chIdx, chapterTitle: chapter.title, html: pageHtml + `<p class="no-indent drop-cap">${escapeHtml(chunk)}</p>` });
+                                pageHtml = '';
+                                chunk = s;
+                            } else {
+                                chunk += s;
+                            }
+                        });
+                        if (chunk.trim()) pageHtml += `<p class="no-indent">${escapeHtml(chunk)}</p>`;
+                        firstAfterHeading = false;
+                    } else {
+                        pageHtml += pHtml;
+                        firstAfterHeading = false;
+                    }
+                });
+                if (pageHtml.trim()) currentPages.push({ chapterIndex: chIdx, chapterTitle: chapter.title, html: pageHtml });
+            });
+            measure.innerHTML = '';
+        }
+
+        function renderSpread() {
+            if (!currentNovel || currentPages.length === 0) return;
+            const spread = isSpreadMode();
+            if (spread && currentPageIndex % 2 !== 0) currentPageIndex = Math.max(0, currentPageIndex - 1);
+            const maxStart = Math.max(0, currentPages.length - (spread ? 2 : 1));
+            if (currentPageIndex > maxStart) currentPageIndex = spread && maxStart % 2 !== 0 ? Math.max(0, maxStart - 1) : maxStart;
+
+            const leftData = currentPages[currentPageIndex];
+            const rightData = spread ? currentPages[currentPageIndex + 1] : null;
+
+            document.getElementById('reader-book-title').textContent = currentNovel.title;
+            document.getElementById('reader-chapter-name').textContent = `Bab ${leftData.chapterIndex + 1}: ${leftData.chapterTitle}`;
+            document.getElementById('left-header-title').textContent = currentNovel.title;
+            document.getElementById('left-header-chapter').textContent = `Bab ${leftData.chapterIndex + 1}`;
+            document.getElementById('left-page-body').innerHTML = leftData.html;
+            document.getElementById('left-page-num').textContent = String(currentPageIndex + 1);
+
+            if (spread) {
+                document.getElementById('right-header-author').textContent = currentNovel.author;
+                if (rightData) {
+                    document.getElementById('right-header-chapter').textContent = `Bab ${rightData.chapterIndex + 1}`;
+                    document.getElementById('right-page-body').innerHTML = rightData.html;
+                    document.getElementById('right-page-num').textContent = String(currentPageIndex + 2);
+                } else {
+                    document.getElementById('right-header-chapter').textContent = 'Selesai';
+                    document.getElementById('right-page-body').innerHTML = `
+                        <div class="page-end-card">
+                            <div style="font-size:38px;margin-bottom:10px;">&#128218;</div>
+                            <p style="font-weight:700;font-size:15px;margin-bottom:4px;">Akhir Cerita</p>
+                            <p style="font-size:12px;">Terima kasih telah membaca ${escapeHtml(currentNovel.title)}.</p>
+                        </div>`;
+                    document.getElementById('right-page-num').textContent = '';
+                }
+            }
+
+            const total = currentPages.length;
+            const endPage = spread && rightData ? currentPageIndex + 2 : currentPageIndex + 1;
+            document.getElementById('page-indicator').textContent = (spread && rightData)
+                ? `Halaman ${currentPageIndex + 1}–${endPage} dari ${total}`
+                : `Halaman ${currentPageIndex + 1} dari ${total}`;
+
+            const slider = document.getElementById('page-slider');
+            slider.max = String(Math.max(0, total - 1));
+            slider.value = String(currentPageIndex);
+
+            const step = spread ? 2 : 1;
+            document.getElementById('prev-page-btn').disabled = currentPageIndex === 0;
+            document.getElementById('next-page-btn').disabled = currentPageIndex + step >= total;
+
+            readingProgress[currentNovel.id] = { pageIndex: currentPageIndex, chapterIndex: leftData.chapterIndex, totalPages: total };
+            safeSetStorage('nb_progress_v4', readingProgress);
+            updateBookmarkButton();
+        }
+
+        /* =========================================
+           8. DAFTAR ISI, PENANDA & TAMBAH BAB
+           ========================================= */
+        function openToc() {
+            renderToc();
+            const isUserBook = currentNovel && currentNovel.id.startsWith('user-');
+            document.getElementById('toc-user-footer').classList.toggle('hidden', !isUserBook);
+            document.getElementById('toc-overlay').classList.remove('hidden');
+            document.getElementById('toc-drawer').classList.remove('hidden');
+        }
+
+        function closeToc() {
+            document.getElementById('toc-overlay').classList.add('hidden');
+            document.getElementById('toc-drawer').classList.add('hidden');
+        }
+
+        function renderToc() {
+            if (!currentNovel) return;
+            const list = document.getElementById('toc-list');
+            list.innerHTML = '';
+
+            if (tocTab === 'chapters') {
+                const activeCh = currentPages[currentPageIndex] ? currentPages[currentPageIndex].chapterIndex : 0;
+                currentNovel.chapters.forEach((ch, idx) => {
+                    const startPage = currentPages.findIndex(p => p.chapterIndex === idx);
+                    const btn = document.createElement('button');
+                    btn.className = 'toc-item' + (idx === activeCh ? ' active' : '');
+                    btn.innerHTML = `<span>Bab ${idx + 1}: ${escapeHtml(ch.title)}</span><span style="opacity:0.75;font-size:11px;">Hal ${startPage >= 0 ? startPage + 1 : 1}</span>`;
+                    btn.addEventListener('click', () => {
+                        stopSpeaking();
+                        if (startPage >= 0) {
+                            currentPageIndex = startPage;
+                            renderSpread();
+                        }
+                        closeToc();
+                    });
+                    list.appendChild(btn);
+                });
+            } else {
+                const marks = (bookmarkedPages[currentNovel.id] || []).slice().sort((a, b) => a - b);
+                if (marks.length === 0) {
+                    list.innerHTML = `<p style="font-size:12px;color:var(--reader-muted);text-align:center;padding:24px 8px;">Belum ada halaman yang ditandai.</p>`;
+                    return;
+                }
+                marks.forEach(pgIdx => {
+                    const btn = document.createElement('button');
+                    btn.className = 'toc-item' + (pgIdx === currentPageIndex ? ' active' : '');
+                    btn.innerHTML = `<span>&#9733; Halaman ${pgIdx + 1}</span><span style="opacity:0.75;font-size:11px;">Lompat</span>`;
+                    btn.addEventListener('click', () => {
+                        stopSpeaking();
+                        currentPageIndex = pgIdx;
+                        renderSpread();
+                        closeToc();
+                    });
+                    list.appendChild(btn);
+                });
+            }
+        }
+
+        function toggleBookmark() {
+            if (!currentNovel) return;
+            const list = bookmarkedPages[currentNovel.id] || [];
+            const idx = list.indexOf(currentPageIndex);
+            if (idx >= 0) {
+                list.splice(idx, 1);
+                showToast(`Penanda halaman ${currentPageIndex + 1} dihapus`);
+            } else {
+                list.push(currentPageIndex);
+                showToast(`Halaman ${currentPageIndex + 1} ditandai!`);
+            }
+            bookmarkedPages[currentNovel.id] = list;
+            safeSetStorage('nb_bookmarks_v4', bookmarkedPages);
+            updateBookmarkButton();
+        }
+
+        function updateBookmarkButton() {
+            if (!currentNovel) return;
+            const list = bookmarkedPages[currentNovel.id] || [];
+            const isMarked = list.includes(currentPageIndex);
+            document.getElementById('bookmark-btn').classList.toggle('bookmarked', isMarked);
+            document.getElementById('bookmark-icon').innerHTML = isMarked ? '&#9733;' : '&#9734;';
+            document.getElementById('bookmark-label').textContent = isMarked ? 'Ditandai' : 'Tandai';
+            const ribbon = document.getElementById('silk-ribbon');
+            if (ribbon) ribbon.classList.toggle('hidden', !isMarked);
+        }
+
+        /* =========================================
+           9. TAMBAH BUKU, TAMBAH BAB & BACKUP JSON
+           ========================================= */
+        function closeAddModal() {
+            document.getElementById('add-novel-modal').classList.add('hidden');
+            document.getElementById('add-novel-form').reset();
+        }
+
+        function handleAddNovelSubmit(e) {
+            e.preventDefault();
+            const gradients = [
+                'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%)',
+                'linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #1e3a8a 100%)',
+                'linear-gradient(135deg, #f97316 0%, #e11d48 100%)',
+                'linear-gradient(135deg, #10b981 0%, #0f766e 100%)'
+            ];
+            const newNovel = {
+                id: 'user-' + Date.now(),
+                title: document.getElementById('new-title').value.trim(),
+                author: document.getElementById('new-author').value.trim(),
+                audience: document.getElementById('new-audience').value,
+                genre: document.getElementById('new-genre').value,
+                rating: 'Baru',
+                coverGradient: gradients[Math.floor(Math.random() * gradients.length)],
+                synopsis: document.getElementById('new-synopsis').value.trim(),
+                chapters: [{
+                    title: document.getElementById('new-chapter-title').value.trim(),
+                    content: document.getElementById('new-chapter-content').value.trim()
+                }]
+            };
+            userNovels.unshift(newNovel);
+            safeSetStorage('nb_user_novels_v4', userNovels);
+            novels = [...userNovels, ...DEFAULT_NOVELS];
+            closeAddModal();
+            selectedGenre = 'Semua';
+            renderGenreFilters();
+            renderCatalog();
+            showToast('Buku baru berhasil ditambahkan!');
+        }
+
+        function handleAddChapterSubmit(e) {
+            e.preventDefault();
+            if (!currentNovel) return;
+            const title = document.getElementById('ch-title').value.trim();
+            const content = document.getElementById('ch-content').value.trim();
+            currentNovel.chapters.push({ title, content });
+
+            const uIdx = userNovels.findIndex(n => n.id === currentNovel.id);
+            if (uIdx >= 0) {
+                userNovels[uIdx] = currentNovel;
+                safeSetStorage('nb_user_novels_v4', userNovels);
+            }
+            document.getElementById('add-chapter-form').reset();
+            document.getElementById('add-chapter-modal').classList.add('hidden');
+            paginateCurrentNovel();
+            renderSpread();
+            renderToc();
+            showToast('Bab baru berhasil ditambahkan!');
+        }
+
+        function exportLibraryJson() {
+            const payload = { userNovels, readingProgress, bookmarkedPages };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'nusantarabaca-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON berhasil diunduh!');
+        }
+
+        function importLibraryJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (Array.isArray(data.userNovels)) {
+                        userNovels = data.userNovels;
+                        safeSetStorage('nb_user_novels_v4', userNovels);
+                    }
+                    if (data.readingProgress) {
+                        readingProgress = { ...readingProgress, ...data.readingProgress };
+                        safeSetStorage('nb_progress_v4', readingProgress);
+                    }
+                    if (data.bookmarkedPages) {
+                        bookmarkedPages = { ...bookmarkedPages, ...data.bookmarkedPages };
+                        safeSetStorage('nb_bookmarks_v4', bookmarkedPages);
+                    }
+                    novels = [...userNovels, ...DEFAULT_NOVELS];
+                    renderCatalog();
+                    showToast('Koleksi berhasil diimpor!');
+                } catch (err) {
+                    showToast('File JSON tidak valid');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
